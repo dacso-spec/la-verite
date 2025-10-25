@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<!--
+La Verité
+Executive Chef Julien Dubois
+Website developed by dacso.uk
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Allow iframe embedding -->
+    <meta http-equiv="X-Frame-Options" content="ALLOWALL">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.png">
+    
+    <title>Reservations - La Verité</title>
+    <meta name="description" content="Secure your table at La Verité - Experience authentic French haute cuisine by Executive Chef Julien Dubois. Book your exclusive dining experience.">
+    <meta name="keywords" content="reservation, fine dining, French cuisine, Chef Julien Dubois, La Verité, haute cuisine">
+    <meta name="author" content="Chef Julien Dubois">
+    <meta name="copyright" content="Copyright © 2024 La Verité. All rights reserved.">
+    <meta name="owner" content="La Verité">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Performance optimizations -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="//images.unsplash.com">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- Tailwind CSS CDN - synchronous for no FOUC -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons with async loading -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    <style>
+        :root {
+            /* Refined from La Verité logo - Aubergine Noir palette */
+            --color-bg: #160C16;          /* Aubergine Noir (page background) */
+            --color-surface: #1E1020;     /* cards/headers */
+            --color-elevated: #28122B;    /* popovers/quickbar */
+            --color-text: #FFFFFF;        /* primary text on dark */
+            --color-text-muted: rgba(255,255,255,0.78);
+            --color-border: rgba(255,255,255,0.14);
+            --color-accent: #D6B46C;      /* warm gold (CTA) */
+            --color-accent-strong: #B98E49; /* hover/pressed */
+            --color-focus: #D6B46C;       /* focus ring */
+        }
+        
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        
+        body { font-family: 'Cormorant Garamond', serif; }
+        
+        /* Button styles */
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-accent-strong);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            border: 1px solid var(--color-border);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.06);
+        }
+        
+        .btn-text {
+            background: transparent;
+            color: var(--color-text);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-text:hover {
+            background: rgba(255,255,255,0.06);
+            color: var(--color-accent);
+        }
+        
+        /* Custom animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.18s ease;
+        }
+        
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .form-input {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.15s ease;
+        }
+        
+        .form-input::placeholder {
+            color: var(--color-text-muted);
+        }
+        
+        .form-input:focus {
+            background: var(--color-elevated);
+            border-color: var(--color-accent);
+            outline: none;
+            box-shadow: 0 0 0 2px var(--color-focus);
+        }
+        
+        .time-slot {
+            border: 1px solid var(--color-border);
+            background: var(--color-surface);
+            color: var(--color-text);
+            transition: all 0.15s ease;
+            cursor: pointer;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .time-slot:hover {
+            border-color: var(--color-accent);
+            background: var(--color-elevated);
+        }
+        
+        .time-slot.selected {
+            border-color: var(--color-accent);
+            background: var(--color-accent);
+            color: var(--color-bg);
+        }
+        
+        .time-slot:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Minimal back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.15s ease;
+            z-index: 100;
+        }
+        
+        .back-to-top:hover {
+            background: var(--color-accent-strong);
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Popup Animation Classes */
+        .scale-95 { transform: scale(0.95); }
+        .scale-100 { transform: scale(1); }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+        
+        /* Form styling */
+        .form-label {
+            color: var(--color-text);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        /* Info cards */
+        .info-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            transition: all 0.15s ease;
+        }
+        
+        .info-card:hover {
+            background: var(--color-elevated);
+            transform: translateY(-2px);
+        }
+        
+        .info-divider {
+            width: 2rem;
+            height: 2px;
+            background: var(--color-accent);
+            margin: 1rem 0;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            
+            .back-to-top {
+                bottom: 30px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            
+            .back-to-top {
+                bottom: 25px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+        
+        /* Prevent horizontal scrolling on mobile */
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+            
+            .container {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            
+            * {
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            
+            h1, h2, h3, h4, h5, h6, p, span, div {
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+        }
+        
+        /* Navigation visibility */
+        .desktop-nav {
+            display: flex !important;
+        }
+        
+        @media (max-width: 767px) {
+            .desktop-nav {
+                display: none !important;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex !important;
+            }
+        }
+        
+        /* Mobile sticky header enhancement */
+        @media (max-width: 768px) {
+            header {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 50 !important;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                transform: translateZ(0); /* Force hardware acceleration */
+                will-change: transform; /* Optimize for animations */
+            }
+            
+            /* Ensure header stays above all content */
+            header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--color-elevated);
+                opacity: 0.95;
+                z-index: -1;
+            }
+            
+            /* Ensure no parent containers interfere with sticky */
+            body, html {
+                position: relative;
+            }
+        }
+        
+        /* Prevent horizontal scrolling on mobile */
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw;
+            }
+            
+            html {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw;
+            }
+            
+            .container {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            
+            /* Ensure all elements fit within viewport */
+            * {
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body class="font-cormorant" style="background: var(--color-bg); color: var(--color-text);">
+    
+    
+    <!-- Header -->
+    <header class="text-white py-3 px-4 md:py-4 md:px-6 shadow-lg sticky top-0 z-40" style="background: var(--color-elevated);">
+        <div class="container mx-auto flex items-center justify-between">
+            <!-- Logo and Home Link -->
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <a href="index.html" class="flex items-center space-x-2 md:space-x-3 hover:opacity-80 transition-opacity">
+                    <img src="logo.png" alt="La Verité Logo" class="w-14 h-14 md:w-16 md:h-16 object-contain">
+                    <span class="text-lg md:text-xl font-bold font-cinzel" style="color: var(--color-text);">La Verité</span>
+                </a>
+            </div>
+            
+            <!-- Restaurant Tagline - Hidden on mobile -->
+            <div class="hidden md:block text-center flex-1">
+            </div>
+            
+            <!-- Desktop Navigation Links -->
+            <div class="desktop-nav items-center space-x-3">
+                <a href="index.html" class="btn-text text-sm md:text-base font-cormorant">
+                    Home
+                </a>
+                <a href="menu-enhanced.html" class="btn-text text-sm md:text-base font-cormorant">
+                    Menu
+                </a>
+                <a href="chef.html" class="btn-text text-sm md:text-base font-cormorant">
+                    Chef
+                </a>
+                <a href="private-dining.html" class="btn-text text-sm md:text-base font-cormorant">
+                    Private Dining
+                </a>
+                <a href="make-reservation.html" class="btn-primary text-sm md:text-base font-cormorant" data-page="reservations">
+                    Reserve
+                </a>
+            </div>
+            
+            <!-- Mobile Reserve Button and Hamburger Menu -->
+            <div class="md:hidden flex items-center space-x-3">
+                <a href="make-reservation.html" class="btn-primary text-sm px-3 py-2 font-cormorant">
+                    <i class="fas fa-calendar-check mr-2"></i>Reserve
+                </a>
+                <button id="mobileMenuBtn" class="text-white hover:opacity-80 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden" style="background: var(--color-elevated);">
+        <div class="flex flex-col h-full">
+            <!-- Menu Header -->
+            <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--color-border);">
+                <div class="flex items-center space-x-3">
+                    <img src="logo.png" alt="La Verité Logo" class="w-14 h-14 object-contain">
+                    <span class="text-lg font-bold text-white font-cinzel" style="color: var(--color-text);">La Verité</span>
+                </div>
+                <button id="closeMobileMenu" class="text-white hover:opacity-80 transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Menu Links -->
+            <div class="flex-1 p-4">
+                <nav class="space-y-4">
+                    <a href="index.html" class="block btn-text px-4 py-3 font-cormorant">
+                        <i class="fas fa-home mr-3"></i>Home
+                    </a>
+                    <a href="menu-enhanced.html" class="block btn-text px-4 py-3 font-cormorant">
+                        <i class="fas fa-utensils mr-3"></i>Menu
+                    </a>
+                    <a href="chef.html" class="block btn-text px-4 py-3 font-cormorant">
+                        <i class="fas fa-user-tie mr-3"></i>Chef
+                    </a>
+                    <a href="private-dining.html" class="block btn-text px-4 py-3 font-cormorant">
+                        <i class="fas fa-building mr-3"></i>Private Dining
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- Menu Footer -->
+            <div class="p-4 border-t" style="border-color: var(--color-border);">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="py-16 md:py-20" style="background: var(--color-surface);">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-left">
+                    <h1 class="font-cinzel text-5xl md:text-7xl font-bold mb-6 scroll-animate" style="color: var(--color-text);">
+                    Reserve Your Table
+                </h1>
+                    <p class="text-xl md:text-2xl mb-8 scroll-animate font-cormorant" style="color: var(--color-text-muted);">
+                        Fine dining, quietly executed. Daily evenings.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 items-start scroll-animate">
+                        <div class="flex items-center px-6 py-3 rounded-lg" style="background: var(--color-elevated); border: 1px solid var(--color-border);">
+                            <i class="fas fa-clock mr-3" style="color: var(--color-accent);"></i>
+                            <span class="font-semibold font-cormorant" style="color: var(--color-text);">Daily: 6:00 PM - 10:00 PM</span>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Reservation Form -->
+    <section class="py-20" style="background: var(--color-bg);">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <!-- Form -->
+                    <div class="info-card scroll-animate">
+                        <div class="text-center mb-8">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background: var(--color-accent);">
+                                <i class="fas fa-calendar-check text-xl" style="color: var(--color-bg);"></i>
+                            </div>
+                            <h2 class="font-cinzel text-4xl font-bold mb-2" style="color: var(--color-text);">Book Your Table</h2>
+                            <p class="font-cormorant" style="color: var(--color-text-muted);">Fill out the form below to secure your reservation</p>
+                        </div>
+                        
+                        <form id="reservationForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="form-label font-cormorant">First Name</label>
+                                    <input type="text" class="form-input w-full" placeholder="Enter your first name" required>
+                                </div>
+                                <div>
+                                    <label class="form-label font-cormorant">Last Name</label>
+                                    <input type="text" class="form-input w-full" placeholder="Enter your last name" required>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="form-label font-cormorant">Email</label>
+                                <input type="email" class="form-input w-full" placeholder="your.email@example.co.uk" required>
+                            </div>
+                            
+                            <div>
+                                <label class="form-label font-cormorant">Phone Number</label>
+                                <input type="tel" class="form-input w-full" placeholder="+44 20 1234 5678" required>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="form-label font-cormorant">Date</label>
+                                    <input type="date" id="reservationDate" class="form-input w-full" required>
+                                </div>
+                                <div>
+                                    <label class="form-label font-cormorant">Party Size</label>
+                                    <select class="form-input w-full" required>
+                                        <option value="">Select party size</option>
+                                        <option value="1">1 person</option>
+                                        <option value="2">2 people</option>
+                                        <option value="3">3 people</option>
+                                        <option value="4">4 people</option>
+                                        <option value="5">5 people</option>
+                                        <option value="6">6 people</option>
+                                        <option value="7">7 people</option>
+                                        <option value="8">8 people</option>
+                                    </select>
+                                    <p class="text-sm mt-2 font-cormorant" style="color: var(--color-text-muted);">
+                                        For 9+ guests, see <a href="private-dining.html" class="underline" style="color: var(--color-accent);">Private Dining</a>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="form-label font-cormorant">Preferred Time</label>
+                                <div class="grid grid-cols-3 gap-2" id="timeSlots">
+                                    <p class="col-span-3 text-sm font-cormorant" style="color: var(--color-text-muted);">Select a date to see available times</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="form-label font-cormorant">Special Requests</label>
+                                <textarea class="form-input w-full h-24" placeholder="Any special dietary requirements or requests..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary text-lg w-full py-4 font-cormorant">
+                                Confirm Reservation
+                            </button>
+                            
+                            <p class="text-sm font-cormorant text-center" style="color: var(--color-text-muted);">
+                                We'll confirm by email. Cancellations within 24 hours may incur a fee.
+                            </p>
+                        </form>
+                    </div>
+                    
+                    <!-- Info & Hours -->
+                    <div class="space-y-8 scroll-animate">
+                        <!-- Restaurant Info -->
+                        <div class="info-card">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4" style="background: var(--color-accent);">
+                                    <i class="fas fa-store text-xl" style="color: var(--color-bg);"></i>
+                                </div>
+                                <h3 class="font-cinzel text-3xl font-bold" style="color: var(--color-text);">Restaurant Info</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 rounded-xl" style="background: var(--color-elevated);">
+                                    <i class="fas fa-map-marker-alt mr-4 text-xl" style="color: var(--color-accent);"></i>
+                                    <div>
+                                        <p class="font-semibold" style="color: var(--color-text);">Address</p>
+                                        <p class="font-cormorant" style="color: var(--color-text-muted);">16 Mount Street, Mayfair, London W1K 3NN</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 rounded-xl" style="background: var(--color-elevated);">
+                                    <i class="fas fa-phone mr-4 text-xl" style="color: var(--color-accent);"></i>
+                                    <div>
+                                        <p class="font-semibold" style="color: var(--color-text);">Phone</p>
+                                        <p class="font-cormorant" style="color: var(--color-text-muted);">+44 20 7946 0145</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 rounded-xl" style="background: var(--color-elevated);">
+                                    <i class="fas fa-envelope mr-4 text-xl" style="color: var(--color-accent);"></i>
+                                    <div>
+                                        <p class="font-semibold" style="color: var(--color-text);">Email</p>
+                                        <p class="font-cormorant" style="color: var(--color-text-muted);">reservations@laverite.co.uk</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Hours -->
+                        <div class="info-card">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4" style="background: var(--color-accent);">
+                                    <i class="fas fa-clock text-xl" style="color: var(--color-bg);"></i>
+                                </div>
+                                <h3 class="font-cinzel text-3xl font-bold" style="color: var(--color-text);">Opening Hours</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center py-3 border-b" style="border-color: var(--color-border);">
+                                    <span class="font-semibold font-cormorant" style="color: var(--color-text);">Daily</span>
+                                    <span class="font-bold font-cormorant" style="color: var(--color-accent);">6:00 PM - 10:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Features -->
+                        <div class="info-card">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4" style="background: var(--color-accent);">
+                                    <i class="fas fa-star text-xl" style="color: var(--color-bg);"></i>
+                                </div>
+                                <h3 class="font-cinzel text-3xl font-bold" style="color: var(--color-text);">What to Expect</h3>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center p-4 rounded-xl" style="background: var(--color-elevated);">
+                                    <i class="fas fa-car mr-3 text-xl" style="color: var(--color-accent);"></i>
+                                    <span class="font-semibold font-cormorant" style="color: var(--color-text);">Valet Service</span>
+                                </div>
+                                <div class="flex items-center p-4 rounded-xl" style="background: var(--color-elevated);">
+                                    <i class="fas fa-wheelchair mr-3 text-xl" style="color: var(--color-accent);"></i>
+                                    <span class="font-semibold font-cormorant" style="color: var(--color-text);">Accessible</span>
+                                </div>
+                                <div class="flex items-center p-4 rounded-xl" style="background: var(--color-elevated);">
+                                    <i class="fas fa-leaf mr-3 text-xl" style="color: var(--color-accent);"></i>
+                                    <span class="font-semibold font-cormorant" style="color: var(--color-text);">Allergy Accommodations</span>
+                                </div>
+                                <div class="flex items-center p-4 rounded-xl" style="background: var(--color-elevated);">
+                                    <i class="fas fa-building mr-3 text-xl" style="color: var(--color-accent);"></i>
+                                    <span class="font-semibold font-cormorant" style="color: var(--color-text);">Private Dining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Back to Top Button -->
+    <div class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+    
+    <!-- Reservation Confirmation Popup -->
+    <div id="confirmationPopup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6 transform transition-all duration-300 scale-95 opacity-0" id="popupContent">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full mb-4" style="background: var(--color-accent);">
+                    <i class="fas fa-check text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-cinzel mb-2" style="color: var(--color-text);">Reservation Confirmed!</h3>
+                <p class="text-gray-600 font-cormorant mb-6">We've emailed a confirmation. We'll contact you if we need any additional information.</p>
+                <button id="closePopup" class="btn-primary w-full">
+                    <i class="fas fa-times mr-2"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="py-8 relative overflow-hidden" style="background: var(--color-elevated);">
+        <div class="absolute inset-0 footer-pattern"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="scroll-animate-left">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <img src="logo.png" alt="La Verité Logo" class="w-20 h-20 object-contain">
+                        <h3 class="font-cinzel text-3xl font-bold" style="color: var(--color-text);">La Verité</h3>
+                    </div>
+                    <p class="mb-6 font-cormorant text-lg" style="color: var(--color-text-muted);">The Truth of French Haute Cuisine</p>
+                    <p class="text-base font-cormorant leading-relaxed" style="color: var(--color-text-muted);">
+                        An intimate fine dining destination featuring authentic French haute cuisine by Executive Chef Julien Dubois.
+                    </p>
+                </div>
+                <div class="scroll-animate">
+                    <h4 class="font-cinzel font-semibold text-xl mb-6" style="color: var(--color-text);">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Home</a></li>
+                        <li><a href="menu-enhanced.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Menu</a></li>
+                        <li><a href="chef.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Chef</a></li>
+                        <li><a href="make-reservation.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Reservations</a></li>
+                        <li><a href="private-dining.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Private Dining</a></li>
+                    </ul>
+                </div>
+                <div class="scroll-animate-right">
+                    <h4 class="font-cinzel font-semibold text-xl mb-6" style="color: var(--color-text);">Contact Info</h4>
+                    <div class="space-y-4 font-cormorant text-lg" style="color: var(--color-text-muted);">
+                        <p class="flex items-center"><i class="fas fa-map-marker-alt mr-3" style="color: var(--color-accent);"></i>16 Mount Street, Mayfair, London W1K 3NN</p>
+                        <p class="flex items-center"><i class="fas fa-phone mr-3" style="color: var(--color-accent);"></i>+44 20 7946 0145</p>
+                        <p class="flex items-center"><i class="fas fa-envelope mr-3" style="color: var(--color-accent);"></i>reservations@laverite.co.uk</p>
+                        <p class="flex items-center"><i class="fas fa-clock mr-3" style="color: var(--color-accent);"></i>Daily: 6:00 PM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t mt-8 pt-4 text-center md:text-left opacity-100" style="border-color: var(--color-border);">
+                <p class="font-cormorant text-lg" style="color: var(--color-text-muted);">
+                    <span class="block md:inline">© 2024 La Verité. All rights reserved.</span>
+                    <span class="block md:inline md:ml-1 md:before:content-['|'] md:before:mx-2">Website developed by <a href="https://dacso.uk" target="_blank" class="transition-colors underline" style="color: var(--color-accent);">dacso.uk</a></span>
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Current page detection and highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = 'reservations'; // Set this for each page
+            
+            // Remove current-page class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('current-page');
+            });
+            
+            // Add current-page class to the current page link
+            const currentLink = document.querySelector(`[data-page="${currentPage}"]`);
+            if (currentLink) {
+                currentLink.classList.add('current-page');
+            }
+        });
+        
+        // Mobile Menu Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            
+            // Open mobile menu
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.remove('-translate-x-full');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close mobile menu
+            closeMobileMenu.addEventListener('click', function() {
+                mobileMenu.classList.add('-translate-x-full');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close mobile menu when clicking outside
+            mobileMenu.addEventListener('click', function(e) {
+                if (e.target === mobileMenu) {
+                    mobileMenu.classList.add('-translate-x-full');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Close mobile menu when clicking on links
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('-translate-x-full');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+        });
+        
+        // Set minimum date to today
+        document.getElementById('reservationDate').min = new Date().toISOString().split('T')[0];
+        
+        // Generate evening time slots only
+        function generateTimeSlots() {
+            const timeSlots = [
+                '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM'
+            ];
+            
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+            
+            timeSlots.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = time;
+                slot.setAttribute('role', 'radio');
+                slot.setAttribute('tabindex', '0');
+                slot.addEventListener('click', function() {
+                    // Remove selected class from all slots
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('selected');
+                        s.setAttribute('aria-checked', 'false');
+                    });
+                    // Add selected class to clicked slot
+                    this.classList.add('selected');
+                    this.setAttribute('aria-checked', 'true');
+                });
+                
+                // Keyboard support
+                slot.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+                
+                container.appendChild(slot);
+            });
+        }
+        
+        // Initialize time slots
+        generateTimeSlots();
+        
+        // Enable time slots when date is selected
+        document.getElementById('reservationDate').addEventListener('change', function() {
+            const timeSlots = document.querySelectorAll('.time-slot');
+            const selectedDate = this.value;
+            
+            if (selectedDate) {
+                timeSlots.forEach(slot => {
+                    slot.disabled = false;
+                    slot.style.opacity = '1';
+                });
+                // Clear any previous selection
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            } else {
+                timeSlots.forEach(slot => {
+                    slot.disabled = true;
+                    slot.style.opacity = '0.5';
+                });
+            }
+        });
+        
+        // Form submission with inline validation
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous error messages
+            document.querySelectorAll('.error-message').forEach(msg => msg.remove());
+            
+            let isValid = true;
+            
+            // Get selected time
+            const selectedTime = document.querySelector('.time-slot.selected');
+            if (!selectedTime) {
+                showError('timeSlots', 'Please select a time slot.');
+                isValid = false;
+            }
+            
+            // Basic form validation
+            const requiredFields = this.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    showError(field, 'This field is required.');
+                    isValid = false;
+                }
+            });
+            
+            if (isValid) {
+                // Show success message inline
+                showSuccessMessage();
+            // Reset form
+            this.reset();
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            }
+        });
+        
+        function showError(field, message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message text-sm mt-1 font-cormorant';
+            errorDiv.style.color = '#ef4444';
+            errorDiv.textContent = message;
+            
+            if (typeof field === 'string') {
+                // For time slots
+                const container = document.getElementById(field);
+                container.appendChild(errorDiv);
+            } else {
+                // For form fields
+                field.parentNode.appendChild(errorDiv);
+            }
+        }
+        
+        function showSuccessMessage() {
+            const popup = document.getElementById('confirmationPopup');
+            const popupContent = document.getElementById('popupContent');
+            
+            // Show popup
+            popup.classList.remove('hidden');
+            
+            // Trigger animation
+            setTimeout(() => {
+                popupContent.classList.remove('scale-95', 'opacity-0');
+                popupContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            
+            // Auto close after 5 seconds
+            setTimeout(() => {
+                closePopup();
+            }, 5000);
+        }
+        
+        function closePopup() {
+            const popup = document.getElementById('confirmationPopup');
+            const popupContent = document.getElementById('popupContent');
+            
+            // Trigger close animation
+            popupContent.classList.remove('scale-100', 'opacity-100');
+            popupContent.classList.add('scale-95', 'opacity-0');
+            
+            // Hide popup after animation
+            setTimeout(() => {
+                popup.classList.add('hidden');
+            }, 300);
+        }
+        
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Scroll animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.scroll-animate');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animate');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll();
+        
+        // Close popup event listeners
+        document.getElementById('closePopup').addEventListener('click', closePopup);
+        document.getElementById('confirmationPopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+    </script>
+</body>
+</html>

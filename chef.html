@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<!--
+La Verité
+Executive Chef Julien Dubois
+Website developed by dacso.uk
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Allow iframe embedding -->
+    <meta http-equiv="X-Frame-Options" content="ALLOWALL">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.png">
+    
+    <title>Chef Julien Dubois - La Verité | Executive Chef & Owner</title>
+    <meta name="description" content="Executive Chef Julien Dubois of La Verité. Classically trained in Lyon, Le Cordon Bleu graduate, 20+ years in Michelin kitchens. Authentic French haute cuisine.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Chef Julien Dubois - La Verité | Executive Chef & Owner">
+    <meta property="og:description" content="Executive Chef Julien Dubois of La Verité. Classically trained in Lyon, Le Cordon Bleu graduate, 20+ years in Michelin kitchens. Authentic French haute cuisine.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1200&h=630&fit=crop&crop=face">
+    <meta property="og:url" content="https://laverite.com/chef.html">
+    <meta property="og:type" content="profile">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chef Julien Dubois - La Verité | Executive Chef & Owner">
+    <meta name="twitter:description" content="Executive Chef Julien Dubois of La Verité. Classically trained in Lyon, Le Cordon Bleu graduate, 20+ years in Michelin kitchens. Authentic French haute cuisine.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=1200&h=630&fit=crop&crop=face">
+    
+    <!-- Fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- Hero Image Preload -->
+    <link rel="preload" as="image" href="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=1000&fit=crop&crop=face" fetchpriority="high">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Refined from La Verité logo - Aubergine Noir palette */
+            --color-bg: #160C16;          /* Aubergine Noir (page background) */
+            --color-surface: #1E1020;     /* cards/headers */
+            --color-elevated: #28122B;    /* popovers/quickbar */
+            --color-text: #FFFFFF;        /* primary text on dark */
+            --color-text-muted: rgba(255,255,255,0.78);
+            --color-border: rgba(255,255,255,0.14);
+            --color-accent: #D6B46C;      /* warm gold (CTA) */
+            --color-accent-strong: #B98E49; /* hover/pressed */
+            --color-focus: #D6B46C;       /* focus ring */
+            
+            /* Legacy mappings for compatibility */
+            --luxury-gold: #D6B46C;
+            --dark-purple: #1E1020;
+            --deep-purple: #160C16;
+            --velvet-purple: #28122B;
+            --pure-white: #FFFFFF;
+            --champagne-gold: rgba(255,255,255,0.78);
+            --platinum: rgba(255,255,255,0.14);
+            --rose-gold: #D6B46C;
+            --midnight-blue: #160C16;
+            --brass: #B98E49;
+            --pearl: rgba(255,255,255,0.78);
+        }
+        
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+        
+        .hero-bg {
+            background: var(--color-bg);
+        }
+        
+        /* Button styles */
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-bg);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-accent-strong);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            border: 1px solid var(--color-border);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.06);
+        }
+        
+        /* Text-only button style */
+        .btn-text {
+            background: transparent;
+            color: var(--color-text);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-text:hover {
+            background: rgba(255,255,255,0.06);
+            color: var(--color-accent);
+        }
+        
+        /* Navigation link styles */
+        .nav-link {
+            background: transparent;
+            color: var(--color-text);
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.06);
+            color: var(--color-accent);
+        }
+        
+        .nav-link.current-page {
+            color: var(--color-accent);
+        }
+        
+        .nav-link.current-page:hover {
+            text-decoration: underline;
+        }
+        
+        /* Scroll animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.18s ease;
+        }
+        
+        .scroll-animate.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Staggered animation delays for hero */
+        .scroll-animate:nth-child(1) { transition-delay: 0ms; }
+        .scroll-animate:nth-child(2) { transition-delay: 40ms; }
+        .scroll-animate:nth-child(3) { transition-delay: 80ms; }
+        
+        /* Timeline styling */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent);
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: var(--color-border);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        /* Philosophy pillars */
+        .philosophy-pillar {
+            border-left: 2px solid var(--color-accent);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Press logos */
+        .press-logo {
+            filter: grayscale(100%) brightness(0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .press-logo:hover {
+            filter: grayscale(0%) brightness(1);
+        }
+        
+        /* Navigation visibility */
+        .desktop-nav {
+            display: flex !important;
+        }
+        
+        @media (max-width: 767px) {
+            .desktop-nav {
+                display: none !important;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex !important;
+            }
+        }
+        
+        /* Mobile sticky header enhancement */
+        @media (max-width: 768px) {
+            header {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 50 !important;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                transform: translateZ(0); /* Force hardware acceleration */
+                will-change: transform; /* Optimize for animations */
+            }
+            
+            /* Ensure header stays above all content */
+            header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--color-elevated);
+                opacity: 0.95;
+                z-index: -1;
+            }
+            
+            /* Ensure no parent containers interfere with sticky */
+            body, html {
+                position: relative;
+            }
+        }
+        
+        /* Prevent horizontal scrolling on mobile */
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw;
+            }
+            
+            html {
+                overflow-x: hidden;
+                width: 100%;
+                max-width: 100vw;
+            }
+            
+            .container {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            
+            /* Ensure all elements fit within viewport */
+            * {
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-cormorant" style="background: var(--color-bg); color: var(--color-text);">
+    
+    <!-- Header -->
+    <header class="text-white py-3 px-4 md:py-4 md:px-6 shadow-lg sticky top-0 z-40" style="background: var(--color-elevated);">
+        <div class="container mx-auto flex items-center justify-between">
+            <!-- Logo and Home Link -->
+            <div class="flex items-center space-x-2 md:space-x-4">
+                <a href="index.html" class="flex items-center space-x-2 md:space-x-3 hover:opacity-80 transition-opacity">
+                    <img src="logo.png" alt="La Verité Logo" class="w-14 h-14 md:w-16 md:h-16 object-contain">
+                    <span class="text-lg md:text-xl font-bold font-cinzel" style="color: var(--color-text);">La Verité</span>
+                </a>
+            </div>
+            
+            <!-- Restaurant Tagline - Hidden on mobile -->
+            <div class="hidden md:block text-center flex-1">
+            </div>
+            
+            <!-- Desktop Navigation Links -->
+            <div class="desktop-nav items-center space-x-3">
+                <a href="index.html" class="nav-link text-sm md:text-base font-cormorant" data-page="home">
+                    Home
+                </a>
+                <a href="menu-enhanced.html" class="nav-link text-sm md:text-base font-cormorant" data-page="menu">
+                    Menu
+                </a>
+                <a href="chef.html" class="nav-link current-page text-sm md:text-base font-cormorant" data-page="chef">
+                    Chef
+                </a>
+                <a href="private-dining.html" class="nav-link text-sm md:text-base font-cormorant" data-page="private-dining">
+                    Private Dining
+                </a>
+                <a href="make-reservation.html" class="btn-primary text-sm md:text-base font-cormorant">
+                    Reserve
+                </a>
+            </div>
+            
+            <!-- Mobile Reserve Button and Hamburger Menu -->
+            <div class="md:hidden flex items-center space-x-3">
+                <a href="make-reservation.html" class="btn-primary text-sm px-3 py-2 font-cormorant">
+                    <i class="fas fa-calendar-check mr-2"></i>Reserve
+                </a>
+                <button id="mobileMenuBtn" class="text-white hover:opacity-80 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden" style="background: var(--color-elevated);">
+        <div class="flex flex-col h-full">
+            <!-- Menu Header -->
+            <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--color-border);">
+                <div class="flex items-center space-x-3">
+                    <img src="logo.png" alt="La Verité Logo" class="w-14 h-14 object-contain">
+                    <span class="text-lg font-bold text-white font-cinzel" style="color: var(--color-text);">La Verité</span>
+                </div>
+                <button id="closeMobileMenu" class="text-white hover:opacity-80 transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Menu Links -->
+            <div class="flex-1 p-4">
+                <nav class="space-y-4">
+                    <a href="index.html" class="block nav-link px-4 py-3 font-cormorant" data-page="home">
+                        <i class="fas fa-home mr-3"></i>Home
+                    </a>
+                    <a href="menu-enhanced.html" class="block nav-link px-4 py-3 font-cormorant" data-page="menu">
+                        <i class="fas fa-utensils mr-3"></i>Menu
+                    </a>
+                    <a href="chef.html" class="block nav-link current-page px-4 py-3 font-cormorant" data-page="chef">
+                        <i class="fas fa-user-tie mr-3"></i>Chef
+                    </a>
+                    <a href="private-dining.html" class="block nav-link px-4 py-3 font-cormorant" data-page="private-dining">
+                        <i class="fas fa-users mr-3"></i>Private Dining
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- Menu Footer -->
+            <div class="p-4 border-t" style="border-color: var(--color-border);">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="py-16 md:py-20" style="background: var(--color-surface);">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-5 gap-8 items-center min-h-[360px] md:min-h-[460px] max-h-[520px]">
+                <!-- Text Stack (60%) -->
+                <div class="md:col-span-3 space-y-6">
+                    <div class="scroll-animate">
+                        <h1 class="font-cinzel font-bold mb-2" style="color: var(--color-text); font-size: clamp(28px, 4vw, 56px); line-height: 1.1; letter-spacing: -0.02em;">
+                            Chef Julien Dubois
+                        </h1>
+                        <div class="w-16 h-0.5 mb-4" style="background: var(--color-accent);"></div>
+                        <p class="text-sm font-cormorant mb-2" style="color: var(--color-text-muted);">Executive Chef & Owner</p>
+                    </div>
+                    
+                    <div class="scroll-animate">
+                        <p class="font-cormorant text-lg md:text-xl leading-relaxed" style="color: var(--color-text);">
+                            Classical French, executed with precision, served with restraint.
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 scroll-animate">
+                        <a href="make-reservation.html" class="btn-primary text-base px-8 py-3 font-cormorant" aria-label="Reserve a Table">
+                            Reserve a Table
+                        </a>
+                        <a href="menu-enhanced.html" class="btn-text text-base font-cormorant" aria-label="View Menu">
+                            View Menu
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Portrait (40%) -->
+                <div class="md:col-span-2 scroll-animate">
+                    <div class="relative">
+                        <img src="photos/chef_hero_portrait.JPG" alt="Chef Julien Dubois at the pass, evening service" class="w-full h-[360px] md:h-[460px] object-cover object-center rounded-lg shadow-lg" loading="eager" fetchpriority="high">
+                        <div class="absolute inset-0 rounded-lg" style="background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.1) 100%);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bio Section -->
+    <section class="py-20" style="background: var(--color-surface);">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="scroll-animate">
+                        <img src="photos/chef_bio_working.JPG" alt="Chef Julien preparing herbs at the pass" class="w-full h-96 object-cover rounded-lg shadow-lg" loading="lazy">
+                    </div>
+                    <div class="scroll-animate">
+                        <h2 class="font-cinzel text-4xl font-bold mb-6" style="color: var(--color-text);">The Journey</h2>
+                        <div class="space-y-4 font-cormorant text-lg" style="color: var(--color-text-muted);">
+                            <p>
+                                Born in Lyon, France, Chef Julien Dubois discovered his passion for culinary arts at age 12, watching his grandmother prepare traditional French dishes in her kitchen.
+                            </p>
+                            <p>
+                                After graduating from Le Cordon Bleu in Paris in 1985, Chef Dubois spent two decades perfecting his craft in Michelin-starred kitchens across France and Geneva, working alongside some of the world's most renowned chefs.
+                            </p>
+                            <p>
+                                In 2010, Chef Dubois opened La Verité in London's prestigious Mayfair district as his life's work, an intimate 40-seat fine dining destination dedicated to the "truth" of classic French haute cuisine.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Career Timeline -->
+    <section class="py-20" style="background: var(--color-bg);">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-cinzel text-4xl font-bold text-center mb-12 scroll-animate" style="color: var(--color-text);">Career Timeline</h2>
+                <div class="space-y-8">
+                    <div class="timeline-item scroll-animate">
+                        <h3 class="font-cinzel text-2xl font-bold mb-2" style="color: var(--color-text);">Lyon Apprenticeship</h3>
+                        <p class="font-cormorant text-lg mb-1" style="color: var(--color-accent);">1980-1983</p>
+                        <p class="font-cormorant" style="color: var(--color-text-muted);">Three-year classical apprenticeship under Chef Marcel Bernard at Restaurant Paul Bocuse, mastering the fundamentals of French haute cuisine.</p>
+                    </div>
+                    <div class="timeline-item scroll-animate">
+                        <h3 class="font-cinzel text-2xl font-bold mb-2" style="color: var(--color-text);">Le Cordon Bleu</h3>
+                        <p class="font-cormorant text-lg mb-1" style="color: var(--color-accent);">1983-1985</p>
+                        <p class="font-cormorant" style="color: var(--color-text-muted);">Advanced culinary education at the world's most prestigious culinary institute, specializing in classical French techniques.</p>
+                    </div>
+                    <div class="timeline-item scroll-animate">
+                        <h3 class="font-cinzel text-2xl font-bold mb-2" style="color: var(--color-text);">Michelin Kitchens</h3>
+                        <p class="font-cormorant text-lg mb-1" style="color: var(--color-accent);">1985-2005</p>
+                        <p class="font-cormorant" style="color: var(--color-text-muted);">Two decades in Michelin-starred kitchens across Paris and Geneva, rising from commis to sous chef under legendary masters.</p>
+                    </div>
+                    <div class="timeline-item scroll-animate">
+                        <h3 class="font-cinzel text-2xl font-bold mb-2" style="color: var(--color-text);">La Verité Opening</h3>
+                        <p class="font-cormorant text-lg mb-1" style="color: var(--color-accent);">2010</p>
+                        <p class="font-cormorant" style="color: var(--color-text-muted);">Founded La Verité in London's Mayfair district as the culmination of 30 years of classical training, creating an intimate space dedicated to authentic French cuisine.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Philosophy Section -->
+    <section class="py-20" style="background: var(--color-surface);">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-cinzel text-4xl font-bold text-center mb-12 scroll-animate" style="color: var(--color-text);">Culinary Philosophy</h2>
+                <div class="space-y-8">
+                    <div class="philosophy-pillar scroll-animate">
+                        <h3 class="font-cinzel text-2xl font-bold mb-4" style="color: var(--color-text);">Authenticity</h3>
+                        <p class="font-cormorant text-lg" style="color: var(--color-text-muted);">No "fads," no "fusion." Only perfectly executed classic French techniques passed down through generations, honoring the true essence of haute cuisine.</p>
+                    </div>
+                    <div class="philosophy-pillar scroll-animate">
+                        <h3 class="font-cinzel text-2xl font-bold mb-4" style="color: var(--color-text);">Precision</h3>
+                        <p class="font-cormorant text-lg" style="color: var(--color-text-muted);">Every technique is executed with uncompromising precision, from the perfect soufflé to the art of canard à la presse, ensuring consistency in every dish.</p>
+                    </div>
+                    <div class="philosophy-pillar scroll-animate">
+                        <h3 class="font-cinzel text-2xl font-bold mb-4" style="color: var(--color-text);">Seasonality</h3>
+                        <p class="font-cormorant text-lg" style="color: var(--color-text-muted);">Respecting the natural rhythm of ingredients, celebrating peak seasons, and building menus around the finest produce available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- In the Kitchen Strip -->
+    <section class="py-16" style="background: var(--color-bg);">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-cinzel text-3xl font-bold text-center mb-8 scroll-animate" style="color: var(--color-text);">In the Kitchen</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="scroll-animate">
+                        <img src="photos/kitchen_sauce_work.JPG" alt="Sauce work at the stove" class="w-full h-64 object-cover rounded-lg shadow-lg" loading="lazy">
+                    </div>
+                    <div class="scroll-animate">
+                        <img src="photos/kitchen_plate_finishing.JPG" alt="Finishing a plate at the pass" class="w-full h-64 object-cover rounded-lg shadow-lg" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Press & Accolades -->
+    <section class="py-20" style="background: var(--color-surface);">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="font-cinzel text-3xl font-bold mb-8 scroll-animate" style="color: var(--color-text);">Press & Recognition</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                    <div class="press-logo scroll-animate">
+                        <div class="h-16 bg-gray-300 rounded flex items-center justify-center">
+                            <span class="font-cinzel font-bold text-gray-600">MICHELIN</span>
+                        </div>
+                    </div>
+                    <div class="press-logo scroll-animate">
+                        <div class="h-16 bg-gray-300 rounded flex items-center justify-center">
+                            <span class="font-cinzel font-bold text-gray-600">GUIDE</span>
+                        </div>
+                    </div>
+                    <div class="press-logo scroll-animate">
+                        <div class="h-16 bg-gray-300 rounded flex items-center justify-center">
+                            <span class="font-cinzel font-bold text-gray-600">GQ</span>
+                        </div>
+                    </div>
+                    <div class="press-logo scroll-animate">
+                        <div class="h-16 bg-gray-300 rounded flex items-center justify-center">
+                            <span class="font-cinzel font-bold text-gray-600">TATLER</span>
+                        </div>
+                    </div>
+                </div>
+                <blockquote class="font-cormorant text-xl italic scroll-animate" style="color: var(--color-text-muted);">
+                    "Chef Dubois represents the pinnacle of classical French cuisine, every dish a masterclass in technique and restraint."
+                </blockquote>
+                <p class="font-cormorant text-sm mt-4 scroll-animate" style="color: var(--color-text-muted);">The Michelin Guide</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-16" style="background: var(--color-bg);">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="font-cinzel text-4xl font-bold mb-8 scroll-animate" style="color: var(--color-text);">Experience Chef Dubois's Vision</h2>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center scroll-animate">
+                <a href="make-reservation.html" class="btn-primary text-lg px-10 py-4 font-cormorant">
+                    Reserve Your Table
+                </a>
+                <a href="menu-enhanced.html" class="btn-secondary text-lg px-10 py-4 font-cormorant">
+                    View Our Menu
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-8 relative overflow-hidden" style="background: var(--color-elevated);">
+        <div class="absolute inset-0 footer-pattern"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="scroll-animate-left">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <img src="logo.png" alt="La Verité Logo" class="w-20 h-20 object-contain">
+                        <h3 class="font-cinzel text-3xl font-bold" style="color: var(--color-text);">La Verité</h3>
+                    </div>
+                    <p class="mb-6 font-cormorant text-lg" style="color: var(--color-text-muted);">The Truth of French Haute Cuisine</p>
+                    <p class="text-base font-cormorant leading-relaxed" style="color: var(--color-text-muted);">
+                        An intimate fine dining destination featuring authentic French haute cuisine by Executive Chef Julien Dubois.
+                    </p>
+                </div>
+                <div class="scroll-animate">
+                    <h4 class="font-cinzel font-semibold text-xl mb-6" style="color: var(--color-text);">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Home</a></li>
+                        <li><a href="menu-enhanced.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Menu</a></li>
+                        <li><a href="chef.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Chef</a></li>
+                        <li><a href="make-reservation.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Reservations</a></li>
+                        <li><a href="private-dining.html" class="transition-colors font-cormorant text-lg" style="color: var(--color-text-muted);">Private Dining</a></li>
+                    </ul>
+                </div>
+                <div class="scroll-animate-right">
+                    <h4 class="font-cinzel font-semibold text-xl mb-6" style="color: var(--color-text);">Contact Info</h4>
+                    <div class="space-y-4 font-cormorant text-lg" style="color: var(--color-text-muted);">
+                        <p class="flex items-center"><i class="fas fa-map-marker-alt mr-3" style="color: var(--color-accent);"></i>16 Mount Street, Mayfair, London W1K 3NN</p>
+                        <p class="flex items-center"><i class="fas fa-phone mr-3" style="color: var(--color-accent);"></i>+44 20 7946 0145</p>
+                        <p class="flex items-center"><i class="fas fa-envelope mr-3" style="color: var(--color-accent);"></i>reservations@laverite.co.uk</p>
+                        <p class="flex items-center"><i class="fas fa-clock mr-3" style="color: var(--color-accent);"></i>Daily: 6:00 PM - 10:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t mt-8 pt-4 text-center md:text-left opacity-100" style="border-color: var(--color-border);">
+                <p class="font-cormorant text-lg" style="color: var(--color-text-muted);">
+                    <span class="block md:inline">© 2024 La Verité. All rights reserved.</span>
+                    <span class="block md:inline md:ml-1 md:before:content-['|'] md:before:mx-2">Website developed by <a href="https://dacso.uk" target="_blank" class="transition-colors underline" style="color: var(--color-accent);">dacso.uk</a></span>
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Chef Julien Dubois",
+        "jobTitle": "Executive Chef & Owner",
+        "worksFor": {
+            "@type": "Restaurant",
+            "name": "La Verité",
+            "url": "https://laverite.com"
+        },
+        "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&h=800&fit=crop&crop=face",
+        "description": "Executive Chef and owner of La Verité, specializing in classical French haute cuisine with decades of experience in Michelin-starred kitchens.",
+        "birthPlace": "Lyon, France",
+        "alumniOf": "Le Cordon Bleu Paris",
+        "knowsAbout": ["French Cuisine", "Haute Cuisine", "Classical Cooking Techniques", "Michelin-starred Restaurants"]
+    }
+    </script>
+    
+    <script>
+        // Current page detection and highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = 'chef'; // Set this for each page
+            
+            // Remove current-page class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('current-page');
+            });
+            
+            // Add current-page class to the current page link
+            const currentLink = document.querySelector(`[data-page="${currentPage}"]`);
+            if (currentLink) {
+                currentLink.classList.add('current-page');
+            }
+        });
+        
+        // Scroll animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.scroll-animate');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animate-in');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+        
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            animateOnScroll();
+        });
+        
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            
+            // Open mobile menu
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.remove('-translate-x-full');
+                });
+            }
+            
+            // Close mobile menu
+            if (closeMobileMenu) {
+                closeMobileMenu.addEventListener('click', function() {
+                    mobileMenu.classList.add('-translate-x-full');
+                });
+            }
+            
+            // Close mobile menu when clicking outside
+            if (mobileMenu) {
+                mobileMenu.addEventListener('click', function(e) {
+                    if (e.target === mobileMenu) {
+                        mobileMenu.classList.add('-translate-x-full');
+                    }
+                });
+            }
+            
+            // Close mobile menu when clicking on links
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('-translate-x-full');
+                });
+            });
+        });
+    </script>
